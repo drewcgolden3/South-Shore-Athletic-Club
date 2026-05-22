@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>South Shore Athletic Club — Cohasset, MA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F1EB;
+      --bone:  #EAE4DA;
+      --charcoal: #1C1C1A;
+      --mid: #6B6560;
+      --accent: #3B5E4A;
+      --accent-light: #C5D5C0;
+      --white: #FFFFFF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(245, 241, 235, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(107,101,96,0.12);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--charcoal); color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-text {
+      padding: 6rem 4rem 6rem 3rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 1.75rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--mid);
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--charcoal); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      margin-left: 1rem;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-ghost:hover { background: var(--charcoal); color: var(--white); }
+
+    .hero-image {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.88);
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 2rem;
+      background: rgba(245,241,235,0.92);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.5rem;
+      border-left: 3px solid var(--accent);
+    }
+    .hero-badge p {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .hero-badge strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-top: 0.15rem;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 3rem; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .section-body {
+      color: var(--mid);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 540px;
+    }
+    hr.divider {
+      border: none;
+      border-top: 1px solid rgba(107,101,96,0.2);
+      margin: 0 3rem;
+    }
+
+    /* ── ABOUT STRIP ── */
+    #about {
+      background: var(--charcoal);
+      color: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .about-stat {
+      padding: 4.5rem 3rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .about-stat:last-child { border-right: none; }
+    .about-stat-num {
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--accent-light);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .about-stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,241,235,0.5);
+    }
+    .about-stat-desc {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: rgba(245,241,235,0.7);
+      line-height: 1.65;
+    }
+
+    /* ── FACILITIES ── */
+    #facilities {
+      background: var(--cream);
+    }
+    .facilities-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .facility-card {
+      background: var(--bone);
+      padding: 2.5rem 2rem;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .facility-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(28,28,26,0.1);
+    }
+    .facility-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .facility-card:hover::before { opacity: 1; }
+    .facility-icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+    .facility-name {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+    .facility-list {
+      list-style: none;
+      font-size: 0.87rem;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+    .facility-list li::before {
+      content: '—';
+      margin-right: 0.5rem;
+      color: var(--accent);
+    }
+
+    /* ── CLASSES ── */
+    #classes {
+      background: var(--bone);
+    }
+    .classes-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .class-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .class-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(59,94,74,0.35);
+      color: var(--accent);
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+      cursor: default;
+    }
+    .class-tag:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .classes-image {
+      border-radius: 3px;
+      overflow: hidden;
+      height: 480px;
+    }
+    .classes-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.9);
+    }
+
+    /* ── MEMBERSHIP ── */
+    #membership {
+      background: var(--cream);
+    }
+    .membership-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .membership-header .section-body {
+      margin: 0 auto;
+    }
+    .membership-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .mem-card {
+      background: var(--bone);
+      border-radius: 3px;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .mem-card.featured {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .mem-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(28,28,26,0.12);
+    }
+    .mem-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+    .mem-card.featured .mem-badge {
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+    }
+    .mem-type {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+    .mem-card.featured .mem-type { color: var(--white); }
+    .mem-desc {
+      font-size: 0.87rem;
+      color: var(--mid);
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+    .mem-card.featured .mem-desc { color: rgba(255,255,255,0.75); }
+    .mem-perks {
+      list-style: none;
+      font-size: 0.85rem;
+      text-align: left;
+      margin-bottom: 2.5rem;
+    }
+    .mem-perks li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(107,101,96,0.12);
+      color: var(--mid);
+    }
+    .mem-card.featured .mem-perks li {
+      color: rgba(255,255,255,0.8);
+      border-bottom-color: rgba(255,255,255,0.15);
+    }
+    .mem-perks li::before {
+      content: '✓ ';
+      color: var(--accent);
+    }
+    .mem-card.featured .mem-perks li::before { color: var(--accent-light); }
+    .mem-cta {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mem-card:not(.featured) .mem-cta {
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+    }
+    .mem-card:not(.featured) .mem-cta:hover {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+    .mem-card.featured .mem-cta {
+      background: var(--white);
+      color: var(--accent);
+    }
+    .mem-card.featured .mem-cta:hover {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+    .mem-price {
+      font-family: var(--serif);
+      font-size: 2.6rem;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+      color: var(--charcoal);
+    }
+    .mem-card.featured .mem-price { color: var(--white); }
+    .mem-price-period {
+      font-size: 0.78rem;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .mem-card.featured .mem-price-period { color: rgba(255,255,255,0.65); }
+    .mem-price-note {
+      font-size: 0.75rem;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .mem-card.featured .mem-price-note { color: rgba(255,255,255,0.6); }
+
+    /* ── PRICING FOOTNOTE ── */
+    .pricing-footnote {
+      text-align: center;
+      max-width: 700px;
+      margin: 2.5rem auto 0;
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.7;
+      border-top: 1px solid rgba(107,101,96,0.15);
+      padding-top: 2rem;
+    }
+
+    /* ── DAY PASSES ── */
+    .day-passes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+    .day-pass-card {
+      background: var(--bone);
+      border-radius: 3px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .day-pass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(28,28,26,0.1);
+    }
+    .day-pass-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      display: inline-block;
+    }
+    .day-pass-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+    .day-pass-price {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      line-height: 1;
+      margin: 0.5rem 0 0.25rem;
+      color: var(--charcoal);
+    }
+    .day-pass-desc {
+      font-size: 0.85rem;
+      color: var(--mid);
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+    .day-passes-header {
+      text-align: center;
+      max-width: 1000px;
+      margin: 4rem auto 1.5rem;
+    }
+    .day-passes-header h3 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 300;
+    }
+    .day-passes-header p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      margin-top: 0.5rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info .section-title { color: var(--cream); }
+    .contact-info .section-body { color: rgba(245,241,235,0.6); max-width: 400px; }
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .contact-detail-icon {
+      font-size: 1.1rem;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text p {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,241,235,0.4);
+      margin-bottom: 0.2rem;
+    }
+    .contact-detail-text a,
+    .contact-detail-text span {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    .contact-detail-text a:hover { color: var(--accent-light); }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .form-group label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245,241,235,0.5);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+    }
+    .form-group select option { background: var(--charcoal); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-light);
+      background: rgba(255,255,255,0.08);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,241,235,0.25); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background 0.25s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: #2d4838; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #141412;
+      color: rgba(245,241,235,0.35);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+    footer a { color: rgba(245,241,235,0.35); text-decoration: none; }
+    footer a:hover { color: var(--accent-light); }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,241,235,0.5);
+    }
+
+    /* ── FADE-IN ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-image { height: 55vw; }
+      .hero-text { padding: 3rem 1.5rem; }
+      #about { grid-template-columns: 1fr; }
+      .about-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .facilities-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .facilities-grid { grid-template-columns: 1fr 1fr; }
+      .classes-inner { grid-template-columns: 1fr; }
+      .membership-cards { grid-template-columns: 1fr; max-width: 420px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 4.5rem 1.5rem; }
+      hr.divider { margin: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">SSAC</a>
+    <ul class="nav-links">
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#contact" class="nav-cta">Join Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text reveal">
+      <p class="hero-eyebrow">Cohasset, Massachusetts</p>
+      <h1 class="hero-headline">Where <em>strength</em><br>meets community.</h1>
+      <p class="hero-sub">South Shore Athletic Club is Cohasset's premier fitness destination — open 365 days a year, with world-class equipment, expert trainers, and a community that pushes you forward.</p>
+      <a href="#contact" class="btn-primary">Become a Member</a>
+      <a href="#facilities" class="btn-ghost">Explore</a>
+    </div>
+    <div class="hero-image">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/5cf926ef049e6f0001b99cdf/7a83e4a4-be95-489d-9514-ffb047106280/Copy+of+Copy+of+so+%2811%29.jpg"
+        alt="SSAC gym floor"
+      />
+      <div class="hero-badge">
+        <p>Open Daily</p>
+        <strong>365 Days a Year</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div id="about">
+    <div class="about-stat reveal">
+      <div class="about-stat-num">5am</div>
+      <div class="about-stat-label">Opens Daily</div>
+      <div class="about-stat-desc">Weekdays 5am – 9pm.<br>Weekends 7am – 5pm.</div>
+    </div>
+    <div class="about-stat reveal">
+      <div class="about-stat-num">365</div>
+      <div class="about-stat-label">Days a Year</div>
+      <div class="about-stat-desc">We're always open — no exceptions, no holidays.</div>
+    </div>
+    <div class="about-stat reveal">
+      <div class="about-stat-num">132</div>
+      <div class="about-stat-label">Chief Justice Cushing Hwy</div>
+      <div class="about-stat-desc">Conveniently located in the heart of Cohasset, MA.</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- FACILITIES -->
+  <section id="facilities">
+    <div class="facilities-header">
+      <div class="reveal">
+        <p class="section-label">World-Class Equipment</p>
+        <h2 class="section-title">Everything you need,<br>under one roof.</h2>
+      </div>
+      <div class="reveal">
+        <p class="section-body">From the latest cardio machines and free weights to a soothing eucalyptus steam room, SSAC delivers a complete fitness experience with the amenities of a luxury club.</p>
+      </div>
+    </div>
+
+    <div class="facilities-grid">
+      <div class="facility-card reveal">
+        <div class="facility-icon">🏋️</div>
+        <div class="facility-name">Strength & Weights</div>
+        <ul class="facility-list">
+          <li>Free Weights</li>
+          <li>Hoist Roc-It Selectorized</li>
+          <li>Plate Loaded Machines</li>
+          <li>Glute Drive Machine</li>
+          <li>Functional Training Apparatus</li>
+        </ul>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon">🚴</div>
+        <div class="facility-name">Cardio Floor</div>
+        <ul class="facility-list">
+          <li>Treadmills & Ellipticals</li>
+          <li>Rowing Machines & Step Mills</li>
+          <li>AMTs & The Helix</li>
+          <li>Assault Fitness Air Bike</li>
+          <li>HIIT Ski Machine</li>
+        </ul>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon">🥊</div>
+        <div class="facility-name">Specialty Training</div>
+        <ul class="facility-list">
+          <li>Boxing Area</li>
+          <li>Precor / Hoist Roc-It Equipment</li>
+          <li>Recumbent & Upright Bikes</li>
+          <li>Functional Training Zone</li>
+        </ul>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon">🧖</div>
+        <div class="facility-name">Locker Rooms & Recovery</div>
+        <ul class="facility-list">
+          <li>Eucalyptus Steam Rooms</li>
+          <li>Separate Men's & Women's</li>
+          <li>Individual Keyed Lockers</li>
+          <li>Spotless Showers</li>
+          <li>Complimentary Towels & Toiletries</li>
+        </ul>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon">💆</div>
+        <div class="facility-name">Massage Therapy</div>
+        <ul class="facility-list">
+          <li>Professional Massage Services</li>
+          <li>Recovery Focused Sessions</li>
+          <li>Available for Members</li>
+        </ul>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon">👶</div>
+        <div class="facility-name">Child Care</div>
+        <ul class="facility-list">
+          <li>Mon – Sat, 8:30am – 11:30am</li>
+          <li>So you can focus on your workout</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CLASSES -->
+  <section id="classes">
+    <div class="classes-inner">
+      <div class="classes-image reveal">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/5cf926ef049e6f0001b99cdf/134411ae-d8b7-4331-bd2f-0c3e1da3609e/Copy+of+Copy+of+so+%284%29.jpg"
+          alt="Group fitness class at SSAC"
+        />
+      </div>
+      <div class="reveal">
+        <p class="section-label">Group Fitness</p>
+        <h2 class="section-title">Classes that make<br>you sweat <em>and</em> smile.</h2>
+        <p class="section-body">With the best instructors on the South Shore and a schedule packed with variety, you'll never get bored — and you'll never stop improving.</p>
+        <div class="class-tags">
+          <span class="class-tag">HIIT</span>
+          <span class="class-tag">Pilates</span>
+          <span class="class-tag">Barre</span>
+          <span class="class-tag">Cardio Dance</span>
+          <span class="class-tag">Bootcamp</span>
+          <span class="class-tag">Cycle</span>
+          <span class="class-tag">Core Fusion</span>
+          <span class="class-tag">Max Out Intervals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- MEMBERSHIP -->
+  <section id="membership">
+    <div class="membership-header reveal">
+      <p class="section-label">Membership Options</p>
+      <h2 class="section-title">Find your fit.</h2>
+      <p class="section-body">Every membership includes full access to our equipment, classes, steam rooms, towel service, and more. One-time activation fee applies.</p>
+    </div>
+    <div class="membership-cards">
+      <div class="mem-card reveal">
+        <span class="mem-badge">Individual</span>
+        <div class="mem-type">Solo</div>
+        <div class="mem-price">$89<sup style="font-size:1.2rem">.99</sup></div>
+        <div class="mem-price-period">/ month</div>
+        <p class="mem-desc">Everything you need to train on your own schedule.</p>
+        <ul class="mem-perks">
+          <li>Full equipment access</li>
+          <li>All group classes included</li>
+          <li>Eucalyptus steam room</li>
+          <li>Towel & toiletry service</li>
+        </ul>
+        <p class="mem-price-note">Reduced rate of $69.99/mo for students, seniors (65+), firefighters, police, retired military & teachers.</p>
+        <a href="#contact" class="mem-cta">Get Started</a>
+      </div>
+      <div class="mem-card featured reveal">
+        <span class="mem-badge">Most Popular</span>
+        <div class="mem-type">Family</div>
+        <div class="mem-price">$219<sup style="font-size:1.2rem">.99</sup></div>
+        <div class="mem-price-period">/ month</div>
+        <p class="mem-desc">The whole family, one membership — 3 to 4 people, all under one household, kids 21 &amp; under.</p>
+        <ul class="mem-perks">
+          <li>All Solo benefits</li>
+          <li>Child care included</li>
+          <li>Discounted massage rates</li>
+          <li>Priority class booking</li>
+        </ul>
+        <p class="mem-price-note">Active Military membership is complimentary.</p>
+        <a href="#contact" class="mem-cta">Get Started</a>
+      </div>
+      <div class="mem-card reveal">
+        <span class="mem-badge">Add-On</span>
+        <div class="mem-type">Training</div>
+        <p class="mem-desc">Pair any membership with personal training sessions.</p>
+        <ul class="mem-perks">
+          <li>1-on-1 expert coaching</li>
+          <li>Custom programming</li>
+          <li>Nutrition guidance</li>
+          <li>Progress tracking</li>
+        </ul>
+        <a href="#contact" class="mem-cta">Inquire</a>
+      </div>
+    </div>
+
+    <!-- Day Passes & Punchcard -->
+    <div class="day-passes-header reveal">
+      <h3>Packages &amp; Day Rates</h3>
+      <p>Full club access — no commitment required.</p>
+    </div>
+    <div class="day-passes">
+      <div class="day-pass-card reveal">
+        <span class="day-pass-label">Best Value</span>
+        <div class="day-pass-title">10-Visit Punchcard</div>
+        <div class="day-pass-price">$190</div>
+        <p class="day-pass-desc">Unlimited class access per visit. Never expires. Share it with friends.</p>
+      </div>
+      <div class="day-pass-card reveal">
+        <span class="day-pass-label">Drop In</span>
+        <div class="day-pass-title">Day Rate</div>
+        <div class="day-pass-price">$23</div>
+        <p class="day-pass-desc">Full access for the day — classes, equipment, steam room, and more.</p>
+      </div>
+    </div>
+
+    <p class="pricing-footnote reveal">
+      * One-time activation fee of $79 on all individual memberships; $158 for families. Annual Facility Fee due January 15th.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <p class="section-label" style="color: var(--accent-light)">Get In Touch</p>
+        <h2 class="section-title">Ready to start?<br>Let's talk.</h2>
+        <p class="section-body">Reach out to Jill and our team. We'll walk you through membership options and answer any questions — no pressure, just good conversation.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="contact-detail-icon">📍</span>
+            <div class="contact-detail-text">
+              <p>Location</p>
+              <span>132 Chief Justice Cushing Hwy<br>Cohasset, MA</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">📞</span>
+            <div class="contact-detail-text">
+              <p>Phone</p>
+              <a href="tel:17813833330">(781) 383-3330</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">✉️</span>
+            <div class="contact-detail-text">
+              <p>Email</p>
+              <a href="mailto:info@southshoreathleticclub.com">info@southshoreathleticclub.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">🕐</span>
+            <div class="contact-detail-text">
+              <p>Hours</p>
+              <span>Mon–Fri 5am–9pm &nbsp;|&nbsp; Sat–Sun 7am–5pm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Jane" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="jane@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(781) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label>Interested In</label>
+            <select>
+              <option value="">Select a membership type…</option>
+              <option>Solo Membership</option>
+              <option>Family Membership</option>
+              <option>Personal Training Add-On</option>
+              <option>Just have a question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us a bit about your fitness goals…"></textarea>
+          </div>
+          <button class="form-submit" onclick="handleSubmit(event)">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">SSAC</span>
+    <span>© 2025 South Shore Athletic Club. 132 Chief Justice Cushing Hwy, Cohasset, MA.</span>
+    <a href="mailto:info@southshoreathleticclub.com">info@southshoreathleticclub.com</a>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav shrink on scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.padding =
+        window.scrollY > 60 ? '0.85rem 3rem' : '1.25rem 3rem';
+    });
+
+    // Form submit placeholder
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target;
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#2d4838';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
